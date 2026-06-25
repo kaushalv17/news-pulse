@@ -1,0 +1,75 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Gochi+Hand&family=Patrick+Hand&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --paper: #fdf6e8;
+  --ink: #3a3226;
+  --ink-soft: #6b6354;
+}
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  font-family: 'Patrick Hand', ui-sans-serif, system-ui, cursive;
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image: radial-gradient(circle at 1px 1px, rgba(58, 50, 38, 0.08) 1px, transparent 0);
+  background-size: 22px 22px;
+  min-height: 100vh;
+}
+
+.font-hand { font-family: 'Caveat', cursive; }
+.font-marker { font-family: 'Gochi Hand', cursive; }
+
+.paper-card {
+  position: relative;
+  background: #fffdf8;
+  border: 2px solid var(--ink);
+  border-radius: 18px;
+  box-shadow: 5px 7px 0 rgba(58, 50, 38, 0.16);
+}
+
+.doodle-border {
+  border-radius: 255px 18px 225px 18px / 18px 225px 18px 255px;
+}
+
+.washi {
+  position: absolute;
+  top: -10px;
+  left: 28px;
+  width: 92px;
+  height: 22px;
+  background: repeating-linear-gradient(45deg, #ffd43b, #ffd43b 8px, #ffe066 8px, #ffe066 16px);
+  opacity: 0.85;
+  transform: rotate(-4deg);
+  border-radius: 3px;
+  box-shadow: 0 1px 2px rgba(58, 50, 38, 0.2);
+}
+
+.btn-wiggle:hover { animation: wiggle 0.45s ease; }
+
+@keyframes popIn {
+  0% { opacity: 0; transform: translateY(12px) rotate(-1deg); }
+  100% { opacity: 1; transform: translateY(0) rotate(0); }
+}
+
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes dotPulse {
+  0%, 100% { transform: translateY(-50%) scale(1); }
+  50% { transform: translateY(-50%) scale(1.3); }
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: #d8c9a8; border-radius: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
